@@ -46,6 +46,23 @@
   .job.dim { opacity: .35; }
   .job.hl { border-left-color: var(--accent); }
   .job .meta b { color: var(--text); font-weight: 600; }
+  .jobs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .jobs-head h2 { margin-bottom: 14px; }
+  .linkbtn { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .job summary { list-style: none; cursor: pointer; position: relative; padding-right: 30px; border-radius: 6px; }
+  .job summary::-webkit-details-marker { display: none; }
+  .job summary::after { content: "⌄"; position: absolute; right: 6px; top: -2px; color: var(--accent); font-size: 20px; transition: transform .25s ease; }
+  .job[open] summary::after { transform: rotate(180deg); }
+  .job summary:hover h3 { color: var(--accent); }
+  .job summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  :root { interpolate-size: allow-keywords; }
+  .job::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; }
+  .job[open]::details-content { height: auto; }
+  .skills { margin-top: 34px; }
+  .skills dl { margin: 0; }
+  .skills dt { color: var(--text); font-weight: 600; font-size: 15px; margin-top: 12px; }
+  .skills dt:first-child { margin-top: 0; }
+  .skills dd { margin: 2px 0 0; color: #d6d6d6; font-size: 15px; }
   .gl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
   .map-col { grid-column: 1; grid-row: 1; position: sticky; top: 16px; }
   .jobs { grid-column: 2; grid-row: 1; }
@@ -86,7 +103,7 @@
   section.cv { margin-top: 48px; }
   .job { border-left: 2px solid var(--line); padding: 2px 0 2px 16px; margin: 0 0 22px; }
   .job h3 { margin: 0; font-size: 17px; }
-  .job .meta { color: var(--muted); font-size: 14px; }
+  .job .meta { display: block; color: var(--muted); font-size: 14px; }
   .job ul { margin: 6px 0 0; padding-left: 18px; color: #d6d6d6; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
@@ -129,10 +146,9 @@
   <section class="graph-sec" aria-labelledby="cv-title">
     <div class="gl">
     <aside class="jobs" id="jobs">
-    <h2 id="cv-title">Doświadczenie zawodowe</h2>
-    <div class="job" data-org="micomp">
-      <h3>Micomp Systemy Komputerowe mgr inż. Nowak, Szymura</h3>
-      <div class="meta"><b>Analityk biznesowy / koordynator projektu</b> · 08.2025 – obecnie</div>
+    <div class="jobs-head"><h2 id="cv-title">Doświadczenie zawodowe</h2><button type="button" class="linkbtn" id="toggle-all">Rozwiń wszystko</button></div>
+    <details class="job" data-org="micomp" open>
+      <summary><h3>Micomp Systemy Komputerowe mgr inż. Nowak, Szymura</h3><span class="meta"><b>Analityk biznesowy / koordynator projektu</b> · 08.2025 – obecnie</span></summary>
       <ul>
         <li>Prowadziłem wdrożenie KSeF w 20 jednostkach samorządu terytorialnego i dwóch urzędach marszałkowskich (~700 użytkowników) – od harmonogramu i wymagań po odbiór.</li>
         <li>Wymagania, specyfikacje i user stories, backlog zespołu programistycznego, procesy AS-IS/TO-BE w BPMN.</li>
@@ -142,11 +158,10 @@
         <li>Stworzyłem pierwsze narzędzie do testowania faktur i program do wprowadzania wszystkich rodzajów faktur do KSeF; skrypty do Keycloak i automatycznej instalacji środowisk.</li>
         <li>Obecnie: wdrożenia systemu elektronicznego obiegu dokumentów, współtworzenie systemu do zarządzania budżetem miasta.</li>
       </ul>
-    </div>
+    </details>
 
-    <div class="job" data-org="polcab">
-      <h3>POLCAB LOGISTICA Sp. z o.o.</h3>
-      <div class="meta"><b>Koordynator spedycji / analityk procesów operacyjnych</b> · 06.2016 – 07.2025</div>
+    <details class="job" data-org="polcab">
+      <summary><h3>POLCAB LOGISTICA Sp. z o.o.</h3><span class="meta"><b>Koordynator spedycji / analityk procesów operacyjnych</b> · 06.2016 – 07.2025</span></summary>
       <ul>
         <li>Mapowałem procesy spedycyjne, wskazywałem wąskie gardła i wdrażałem usprawnienia w pracy na systemach TMS i WMS, w tym w autorskim systemie firmy.</li>
         <li>Zbierałem i dokumentowałem wymagania klientów B2B, a następnie przekładałem je na konkretne rozwiązania operacyjne.</li>
@@ -154,11 +169,10 @@
         <li>Negocjowałem warunki z przewoźnikami i kontrahentami na podstawie danych rynkowych i analizy kosztów.</li>
         <li>Prowadziłem zespół do 2 osób: podział zadań, wdrażanie do pracy, bieżące wsparcie.</li>
       </ul>
-    </div>
+    </details>
 
-    <div class="job" data-org="gamon">
-      <h3>Polcab N. Gamoń sp. jawna / Gamoń Trucks Sp. z o.o.</h3>
-      <div class="meta"><b>Konsultant operacyjny (B2B)</b> · 11.2013 – 08.2025</div>
+    <details class="job" data-org="gamon">
+      <summary><h3>Polcab N. Gamoń sp. jawna / Gamoń Trucks Sp. z o.o.</h3><span class="meta"><b>Konsultant operacyjny (B2B)</b> · 11.2013 – 08.2025</span></summary>
       <ul>
         <li>Doradzałem operacyjnie dwóm firmom rodzinnym i prowadziłem dla nich obsługę logistyki.</li>
         <li>Samodzielnie prowadziłem klientów na całej ścieżce: negocjacje, realizacja zlecenia, raportowanie i rozliczenie.</li>
@@ -167,11 +181,10 @@
         <li>Analizowałem i optymalizowałem koszty, m.in. opłaty drogowe i autostradowe w UE.</li>
         <li>W Gamoń Trucks Sp. z o.o. zarządzałem operacjami: koordynacja procesów, analiza kosztów i łańcuch dostaw.</li>
       </ul>
-    </div>
+    </details>
 
-    <div class="job" data-org="raben">
-      <h3>Raben Polska Sp. z o.o.</h3>
-      <div class="meta"><b>Dyspozytor transportu</b> · 09.2009 – 01.2014</div>
+    <details class="job" data-org="raben">
+      <summary><h3>Raben Polska Sp. z o.o.</h3><span class="meta"><b>Dyspozytor transportu</b> · 09.2009 – 01.2014</span></summary>
       <ul>
         <li>Planowanie i koordynacja dostaw międzynarodowych dla klientów korporacyjnych – Włochy, Czechy, Słowacja, Węgry, Litwa, Łotwa, Estonia.</li>
         <li>Główna osoba kontaktowa dla Isuzu/GM Motors: dostawy typu milk run z 4 krajów, od których zależała ciągłość linii produkcyjnej.</li>
@@ -179,8 +192,23 @@
         <li>Szkolenie nowych pracowników.</li>
         <li>Audytor wewnętrzny ISO: dokumentowanie procesów, ocena zgodności, rekomendacje usprawnień.</li>
       </ul>
-    </div>
+    </details>
 
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Umiejętności</h2>
+      <dl>
+        <dt>Analiza biznesowa</dt>
+        <dd>Analiza wymagań, user stories, BPMN i UML, modelowanie AS-IS i TO-BE (Camunda, Eximee), backlog, UAT.</dd>
+        <dt>Zarządzanie projektami</dt>
+        <dd>Harmonogramy, koordynacja prac zespołu, zarządzanie ryzykiem i raportowanie do interesariuszy. Agile, Scrum i model hybrydowy (Agile + Waterfall).</dd>
+        <dt>Systemy i narzędzia</dt>
+        <dd>KSeF, EUROBUDŻET OnLine, KAN ERP, Keycloak, TMS, WMS. Excel (zaawansowany), Power BI, Jira, Confluence, Trello, Git, Obsidian, SQL (podstawy).</dd>
+        <dt>AI i IT</dt>
+        <dd>Claude i ChatGPT w dokumentacji i szkoleniach; podstawy Linuxa i administracji własnym serwerem.</dd>
+        <dt>Angielski</dt>
+        <dd>B2 w rozmowie, C1 w czytaniu i pracy z dokumentacją techniczną.</dd>
+      </dl>
+    </section>
     </aside>
     <div class="map-col">
     <h2 id="g-title">Mapa doświadczenia</h2>
@@ -390,6 +418,10 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function short(t) { const max = W < 500 ? 24 : 34; return t.length > max ? t.slice(0, max - 1) + "…" : t; }
 
   const ORGS = ["micomp", "polcab", "gamon", "raben"], jobs = [...document.querySelectorAll(".job[data-org]")];
+  const allBtn = document.getElementById("toggle-all");
+  const syncAll = () => { allBtn.textContent = jobs.every(j => j.open) ? "Zwiń wszystko" : "Rozwiń wszystko"; };
+  allBtn.addEventListener("click", () => { const open = !jobs.every(j => j.open); jobs.forEach(j => j.open = open); syncAll(); });
+  jobs.forEach(j => j.addEventListener("toggle", syncAll));
   let lastFocus = null;
   function relatedOrgs(id) {
     if (!id || id === "me") return null;
@@ -404,7 +436,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const focusKey = id;
     if (!force && focusKey === lastFocus) return; lastFocus = focusKey;
     const rel = id === "me" ? new Set(ORGS) : relatedOrgs(id);
-    jobs.forEach(j => { const on = !!rel && rel.has(j.dataset.org); j.classList.toggle("dim", !!rel && !on); j.classList.toggle("hl", on); });
+    jobs.forEach(j => { const on = !!rel && rel.has(j.dataset.org); j.classList.toggle("dim", !!rel && !on); j.classList.toggle("hl", on); if (on) j.open = true; });
   }
   function loop() { step(); if (autoRot && !down) rotY += 0.0025; project(); draw(); filterJobs(); requestAnimationFrame(loop); }
   function pick(e) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
