@@ -1,0 +1,63 @@
+# Jednorazowo: wdrażanie teliszewski.pl z repo + certyfikat dla www – wklej całość do terminala serwera.
+# Potem każda aktualizacja strony to jedno polecenie:  sudo wdroz-strone
+sudo bash <<'SKRYPT'
+set -u
+REPO_URL=https://github.com/teli777/teliszewski.pl.git
+D=teliszewski.pl
+CERT=/etc/letsencrypt/live/$D/fullchain.pem
+B=/root/strona-kopia-$(date +%F-%H%M); mkdir -p "$B/wylaczone"
+
+echo "== 1/6 Kopia obecnej strony i konfiguracji nginx → $B"
+cp -a /var/www/cv "$B/www" 2>/dev/null; cp -a /etc/nginx/sites-available/cv "$B/nginx-cv" 2>/dev/null
+nginx -T > "$B/nginx-T.txt" 2>&1
+
+echo "== 2/6 Inne pliki nginx z $D"
+STARE=""
+for f in /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf; do
+  [ -e "$f" ] || continue
+  [ "$(readlink -f "$f")" = /etc/nginx/sites-available/cv ] && continue
+  grep -qE "server_name[^;]*$D" "$f" || continue
+  if grep -oE 'server_name[^;]*;' "$f" | grep -vqE '^server_name([[:space:]]+(www\.)?teliszewski\.pl)+[[:space:]]*;$'; then
+    echo "!! $f obsługuje też inne domeny – nic nie zmieniłem. Wklej Claude'owi wynik: sudo cat $f"; exit 1
+  fi
+  STARE="$STARE $f"
+done
+[ -z "$STARE" ] && echo "   brak – ok" || echo "   do wyłączenia:$STARE"
+przywroc() {
+  for f in $STARE; do cp -a "$B/wylaczone/$(basename "$f")" "$f"; done
+  if [ -f "$B/nginx-cv" ]; then cp -a "$B/nginx-cv" /etc/nginx/sites-available/cv; else rm -f /etc/nginx/sites-enabled/cv; fi
+  nginx -t 2>/dev/null && systemctl reload nginx
+  echo "!! Przywróciłem poprzednią konfigurację nginx. Wklej ten wynik Claude'owi."; exit 1
+}
+
+echo "== 3/6 Pakiety (git, rsync, certbot)"
+apt-get update -q >/dev/null; apt-get install -y -q git rsync certbot >/dev/null && echo "   ok"
+
+echo "== 4/6 Repo strony w /opt/strona"
+if [ -d /opt/strona/.git ]; then git -C /opt/strona remote set-url origin "$REPO_URL"
+else git clone -q "$REPO_URL" /opt/strona || { echo "!! Nie udało się pobrać repo – wklej ten wynik Claude'owi."; exit 1; }; fi
+echo "   ok"
+
+cert() {
+  certbot certonly --webroot -w /var/www/cv --cert-name $D -d $D -d www.$D --expand \
+    --non-interactive --agree-tos --register-unsafely-without-email --deploy-hook "systemctl reload nginx"
+}
+wdroz() {
+  for f in $STARE; do cp -a "$f" "$B/wylaczone/"; rm -f "$f"; done
+  bash /opt/strona/serwer/wdroz-strone main || przywroc
+}
+if [ -f "$CERT" ]; then
+  echo "== 5/6 Pierwsze wdrożenie (pliki + konfiguracja nginx)"; wdroz
+  echo "== 6/6 Certyfikat dla $D i www.$D"
+  if cert; then systemctl reload nginx; else echo "!! Certyfikat dla www się nie udał – strona działa dalej na https://$D. Wklej wynik Claude'owi."; fi
+else
+  echo "== 5/6 Certyfikat dla $D i www.$D (nie ma jeszcze $CERT)"
+  cert || { echo "!! Certyfikat się nie udał – niczego nie zmieniłem w nginx. Wklej wynik Claude'owi."; certbot certificates; exit 1; }
+  echo "== 6/6 Pierwsze wdrożenie (pliki + konfiguracja nginx)"; wdroz
+fi
+
+echo; echo "== Sprawdzenie (oczekiwane: 200 / 301 na https://teliszewski.pl/ / 301 / 301)"
+for u in https://$D/ https://www.$D/ http://$D/ https://$D/666/; do
+  printf "%-30s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "$u"; done
+openssl x509 -in "$CERT" -noout -ext subjectAltName 2>/dev/null | tail -1
+SKRYPT

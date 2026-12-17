@@ -1,0 +1,8 @@
+#!/bin/sh
+# Kto pobrał CV ze strony:  sudo cv-pobrania [ile]   (domyślnie 30 ostatnich)
+# Kolumny: data, IP, kod (200 = pobrał, 206 = część pliku, 304 = miał już w pamięci), przeglądarka.
+LOG=/var/log/nginx/cv-pobrania.log
+if [ ! -r "$LOG" ]; then echo "Brak logu albo uprawnień – uruchom: sudo cv-pobrania"; exit 1; fi
+{ for f in $(ls -1v "$LOG".*.gz 2>/dev/null | tac); do zcat "$f"; done; cat "$LOG".1 "$LOG" 2>/dev/null; } |
+  awk -F'"' '{ split($1, a, " "); split($3, b, " "); printf "%s  %-40s %s  %s\n", substr(a[4], 2), a[1], b[1], substr($6, 1, 80) }' |
+  tail -n "${1:-30}"

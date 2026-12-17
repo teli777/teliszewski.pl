@@ -1,0 +1,43 @@
+#!/bin/bash
+# Wdrożenie teliszewski.pl z repo strony:  sudo wdroz-strone [gałąź]   (domyślnie main)
+# Kopiuje public/ do /var/www/cv, a gdy zmieniła się konfiguracja nginx – podmienia ją
+# (z testem nginx -t i powrotem do poprzedniej wersji przy błędzie).
+# Całość jest w funkcji, żeby bash wczytał skrypt w całości, zanim podmieni samego siebie.
+main() {
+  set -euo pipefail
+  local REPO=/opt/strona WWW=/var/www/cv CONF=/etc/nginx/sites-available/cv
+  local REF="${1:-main}"
+  if [ "$(id -u)" != 0 ]; then echo "Uruchom przez sudo: sudo wdroz-strone $REF"; exit 1; fi
+
+  cd "$REPO"
+  git fetch --quiet origin "$REF"
+  git checkout --quiet --force --detach FETCH_HEAD
+  echo "== Wersja: $(git log -1 --format='%h  %cd  %s' --date=format:'%Y-%m-%d %H:%M')"
+
+  rsync -a --delete --exclude='/.well-known/' public/ "$WWW"/
+  chown -R root:root "$WWW"
+  chmod -R u=rwX,go=rX "$WWW"
+  echo "== Pliki strony skopiowane do $WWW"
+
+  if ! cmp -s serwer/nginx-cv.conf "$CONF"; then
+    [ -f "$CONF" ] && cp "$CONF" /root/cv.nginx.bak
+    install -m 644 serwer/nginx-cv.conf "$CONF"
+    ln -sf "$CONF" /etc/nginx/sites-enabled/cv
+    if nginx -t 2>/tmp/wdroz-nginx.log; then
+      systemctl reload nginx
+      grep -i warn /tmp/wdroz-nginx.log || true
+      echo "== nginx: nowa konfiguracja wczytana"
+    else
+      cat /tmp/wdroz-nginx.log
+      [ -f /root/cv.nginx.bak ] && cp /root/cv.nginx.bak "$CONF" && systemctl reload nginx
+      echo "!! Błąd konfiguracji nginx – przywróciłem poprzednią. Pliki strony są już nowe. Wklej ten wynik Claude'owi."
+      exit 1
+    fi
+  fi
+
+  install -m 755 serwer/wdroz-strone /usr/local/bin/wdroz-strone
+  install -m 755 serwer/cv-pobrania /usr/local/bin/cv-pobrania
+  echo "== Gotowe: https://teliszewski.pl"
+}
+main "$@"
+exit

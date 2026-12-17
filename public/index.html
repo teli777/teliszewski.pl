@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://teliszewski.pl/">
+<meta property="og:title" content="Marek Teliszewski – analityk biznesowy i koordynator wdrożeń IT">
+<meta property="og:description" content="Przejmuję projekty, które się posypały, i dowożę je do końca. KSeF w 22 jednostkach sektora publicznego, 15+ lat w logistyce międzynarodowej, połączenia FTL i drobnicowe.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://teliszewski.pl/podglad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marek Teliszewski – analityk biznesowy i koordynator wdrożeń IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<title>Marek Teliszewski – analityk biznesowy i koordynator wdrożeń IT</title>
+<meta name="description" content="Marek Teliszewski – analityk biznesowy i koordynator wdrożeń IT. Wdrożenie KSeF w 22 jednostkach sektora publicznego, ~700 użytkowników. Gliwice, praca zdalna lub hybrydowa.">
+<style>
+  :root {
+    --bg: #000000; --panel: #0d0d0d; --line: #2a2a2a; --text: #ffffff; --muted: #9a9a9a;
+    --l0: #ffffff; --l1: #bdbdbd; --l2: #ffffff; --accent: #5eead4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 48px 0 12px; }
+  h1 { font-size: clamp(30px, 5vw, 48px); margin: 0; letter-spacing: -.02em; }
+  .role { color: var(--accent); font-weight: 600; font-size: clamp(16px, 2.4vw, 20px); margin: 6px 0 14px; }
+  .lead { max-width: 820px; color: #d6d6d6; font-size: 17px; margin: 0 0 18px; }
+  .lead strong { color: #fff; }
+  .top { max-width: 900px; }
+  
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #000000; }
+  .btn.ghost { color: var(--accent); background: none; }
+  .btn:hover { box-shadow: 0 0 0 3px rgba(94, 234, 212, .16); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .job { transition: opacity .25s, border-color .25s; }
+  .job.dim { opacity: .35; }
+  .job.hl { border-left-color: var(--accent); }
+  .job .meta b { color: var(--text); font-weight: 600; }
+  .gl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .map-col { grid-column: 1; grid-row: 1; position: sticky; top: 16px; }
+  .jobs { grid-column: 2; grid-row: 1; }
+  .jobs h2, .map-col h2 { margin-top: 0; }
+  .hint { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+  .hint .touch { display: none; }
+  @media (hover: none) and (pointer: coarse) { .hint .mouse { display: none; } .hint .touch { display: inline; } }
+  .btn.small { padding: 6px 12px; font-size: 13px; margin-bottom: 14px; background: none; color: var(--text); cursor: pointer; }
+  @media (max-width: 860px) { .gl { grid-template-columns: 1fr; } .map-col, .jobs { grid-column: 1; grid-row: auto; } .map-col { position: static; margin-top: 12px; } }
+  .graph-sec { margin-top: 36px; }
+  .graph-sec h2 { margin-bottom: 4px; }
+  .graph-wrap { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #161616 0%, #000000 70%); }
+  #graph { display: block; width: 100%; height: min(900px, calc(100vh - 110px)); min-height: 520px; cursor: grab; touch-action: pan-y; }
+  #graph.drag { cursor: grabbing; }
+  .legend { position: absolute; left: 12px; top: 10px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); pointer-events: none; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .gcard { position: absolute; left: 12px; right: 12px; bottom: 12px; max-width: 420px; background: rgba(12,12,12,.95); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; font-size: 14px; opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
+  .gcard.on { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; transition-delay: 0s; }
+  .gcard b { display: block; font-size: 15px; }
+  .gcard small { color: var(--accent); }
+  .gcard ul { margin: 6px 0 0; padding-left: 18px; color: #d6d6d6; }
+  .gcard button { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; }
+  @media (max-width: 860px) { #graph { height: 60vh; height: 60svh; min-height: 360px; max-height: 560px; } }
+  .about { margin-top: 30px; max-width: 900px; }
+  .about p { color: #d6d6d6; font-size: 16px; margin: 0 0 12px; }
+  .about strong { color: #fff; font-weight: 600; }
+  .about .seek { color: var(--text); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 28px 0 8px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .stat b { display: block; font-size: 26px; }
+  .stat span { color: var(--muted); font-size: 13px; }
+
+
+
+  section.cv { margin-top: 48px; }
+  .job { border-left: 2px solid var(--line); padding: 2px 0 2px 16px; margin: 0 0 22px; }
+  .job h3 { margin: 0; font-size: 17px; }
+  .job .meta { color: var(--muted); font-size: 14px; }
+  .job ul { margin: 6px 0 0; padding-left: 18px; color: #d6d6d6; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  .chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 4px 12px; font-size: 14px; }
+  footer { margin: 56px 0 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+
+
+<div class="wrap">
+  <header>
+    <div class="top">
+    <div class="intro">
+    <h1>Marek Teliszewski</h1>
+    <div class="role">Analityk biznesowy · koordynator wdrożeń IT</div>
+    <p class="lead"><strong>Przejmuję projekty, które się posypały, i dowożę je do końca.</strong> Łączę procesy, systemy i ludzi w jedno wdrożenie, które działa – od zebrania wymagań po klienta, który odbiera system i jest zadowolony.</p>
+    <div class="btns">
+      <a class="btn primary js-mail" href="#">Napisz do mnie</a>
+      <a class="btn ghost" href="/Marek_Teliszewski_CV.pdf" download="Marek_Teliszewski_CV.pdf">Pobierz CV (PDF)</a>
+      <a class="btn ghost" id="tel" href="#" role="button">Pokaż telefon</a>
+    </div>
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">O mnie</h2>
+      <p>Jestem <strong>analitykiem biznesowym i koordynatorem wdrożeń IT</strong>. W Micomp prowadziłem wdrożenie <strong>KSeF</strong> w <strong>22 jednostkach sektora publicznego</strong> (~700 użytkowników) – od wymagań, procesów w <strong>BPMN</strong> i integracji z <strong>API KSeF</strong>, przez testy <strong>UAT</strong>, po szkolenia i odbiór. Dziś prowadzę wdrożenia <strong>obiegu dokumentów</strong> i buduję narzędzia, które automatyzują testy i instalację.</p>
+      <p>Wcześniej przez <strong>ponad 15 lat</strong> koordynowałem logistykę międzynarodową, m.in. dla <strong>Isuzu/GM i Philips</strong>, i uruchamiałem <strong>międzynarodowe połączenia całopojazdowe (FTL) i drobnicowe</strong>. Łączę analizę, technikę i kontakt z klientem.</p>
+      <p class="seek">Szukam pracy jako analityk biznesowy / systemowy lub koordynator wdrożeń IT – zdalnie albo hybrydowo na Śląsku.</p>
+    </section>
+    </div>
+    </div>
+  </header>
+
+  <section class="graph-sec" aria-labelledby="cv-title">
+    <div class="gl">
+    <aside class="jobs" id="jobs">
+    <h2 id="cv-title">Doświadczenie zawodowe</h2>
+    <div class="job" data-org="micomp">
+      <h3>Micomp Systemy Komputerowe mgr inż. Nowak, Szymura</h3>
+      <div class="meta"><b>Analityk biznesowy / koordynator projektu</b> · 08.2025 – obecnie</div>
+      <ul>
+        <li>Prowadziłem wdrożenie KSeF w 20 jednostkach samorządu terytorialnego i dwóch urzędach marszałkowskich (~700 użytkowników) – od harmonogramu i wymagań po odbiór.</li>
+        <li>Wymagania, specyfikacje i user stories, backlog zespołu programistycznego, procesy AS-IS/TO-BE w BPMN.</li>
+        <li>Konfiguracja systemu, integracje z API KSeF i systemami dziedzinowymi JST, schemat XML, testy UAT.</li>
+        <li>W trakcie startu KSeF uruchamiałem system w jednostkach na bieżąco i doprowadziłem wszystkie do odbioru.</li>
+        <li>Przeszkoliłem ~700 osób zdalnie i przygotowałem kurs e-learningowy, który stał się bazą wiedzy firmy dla klientów.</li>
+        <li>Stworzyłem pierwsze narzędzie do testowania faktur i program do wprowadzania wszystkich rodzajów faktur do KSeF; skrypty do Keycloak i automatycznej instalacji środowisk.</li>
+        <li>Obecnie: wdrożenia systemu elektronicznego obiegu dokumentów, współtworzenie systemu do zarządzania budżetem miasta.</li>
+      </ul>
+    </div>
+
+    <div class="job" data-org="polcab">
+      <h3>POLCAB LOGISTICA Sp. z o.o.</h3>
+      <div class="meta"><b>Koordynator spedycji / analityk procesów operacyjnych</b> · 06.2016 – 07.2025</div>
+      <ul>
+        <li>Mapowałem procesy spedycyjne, wskazywałem wąskie gardła i wdrażałem usprawnienia w pracy na systemach TMS i WMS, w tym w autorskim systemie firmy.</li>
+        <li>Zbierałem i dokumentowałem wymagania klientów B2B, a następnie przekładałem je na konkretne rozwiązania operacyjne.</li>
+        <li>Koordynowałem transport od przyjęcia zlecenia przez realizację po rozliczenie, kontrolując jakość i terminowość usług.</li>
+        <li>Negocjowałem warunki z przewoźnikami i kontrahentami na podstawie danych rynkowych i analizy kosztów.</li>
+        <li>Prowadziłem zespół do 2 osób: podział zadań, wdrażanie do pracy, bieżące wsparcie.</li>
+      </ul>
+    </div>
+
+    <div class="job" data-org="gamon">
+      <h3>Polcab N. Gamoń sp. jawna / Gamoń Trucks Sp. z o.o.</h3>
+      <div class="meta"><b>Konsultant operacyjny (B2B)</b> · 11.2013 – 08.2025</div>
+      <ul>
+        <li>Doradzałem operacyjnie dwóm firmom rodzinnym i prowadziłem dla nich obsługę logistyki.</li>
+        <li>Samodzielnie prowadziłem klientów na całej ścieżce: negocjacje, realizacja zlecenia, raportowanie i rozliczenie.</li>
+        <li>Koordynowałem zlecenia transportowe, ustalałem priorytety i na bieżąco rozwiązywałem problemy w trakcie przewozów.</li>
+        <li>Nadzorowałem transport ponadgabarytowy.</li>
+        <li>Analizowałem i optymalizowałem koszty, m.in. opłaty drogowe i autostradowe w UE.</li>
+        <li>W Gamoń Trucks Sp. z o.o. zarządzałem operacjami: koordynacja procesów, analiza kosztów i łańcuch dostaw.</li>
+      </ul>
+    </div>
+
+    <div class="job" data-org="raben">
+      <h3>Raben Polska Sp. z o.o.</h3>
+      <div class="meta"><b>Dyspozytor transportu</b> · 09.2009 – 01.2014</div>
+      <ul>
+        <li>Planowanie i koordynacja dostaw międzynarodowych dla klientów korporacyjnych – Włochy, Czechy, Słowacja, Węgry, Litwa, Łotwa, Estonia.</li>
+        <li>Główna osoba kontaktowa dla Isuzu/GM Motors: dostawy typu milk run z 4 krajów, od których zależała ciągłość linii produkcyjnej.</li>
+        <li>Główna osoba kontaktowa dla Philips: transport wahadłowy RTV i AGD z 6 krajów do Polski.</li>
+        <li>Szkolenie nowych pracowników.</li>
+        <li>Audytor wewnętrzny ISO: dokumentowanie procesów, ocena zgodności, rekomendacje usprawnień.</li>
+      </ul>
+    </div>
+
+    </aside>
+    <div class="map-col">
+    <h2 id="g-title">Mapa doświadczenia</h2>
+    <p class="hint"><span class="mouse">Przeciągnij, żeby obracać. Kliknij kropkę, żeby zobaczyć szczegóły i powiązane stanowiska. Ctrl + kółko przybliża.</span><span class="touch">Przesuń palcem w bok, żeby obracać. Dotknij kropki, żeby zobaczyć szczegóły.</span></p>
+    <div class="graph-wrap">
+      <canvas id="graph" aria-label="Graf łączący firmy, kompetencje i role" role="img"></canvas>
+      <div class="legend"><span><i style="background:#ffffff"></i>ja</span><span><i style="background:#5eead4"></i>talenty</span><span><i style="background:#d0d0d0"></i>firmy, nauka, certyfikaty</span><span><i style="background:#8a8a8a"></i>kompetencje</span><span><i style="background:#5c5c5c"></i>narzędzia</span><span><i style="background:#000;border:1.5px solid #b0b0b0;box-sizing:border-box"></i>role</span></div>
+      <div class="gcard" id="card" aria-live="polite"></div>
+    </div>
+    </div>
+    </div>
+  </section>
+
+
+
+  <footer>
+    Marek Teliszewski · Gliwice · praca zdalna lub hybrydowa na Śląsku ·
+    <a class="js-mail" data-show="1" href="#">e-mail</a>
+  </footer>
+</div>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// --- e-mail składany dopiero w przeglądarce (ochrona przed botami zbierającymi adresy) ---
+(function () {
+  const rev = t => t.split("").reverse().join("");
+  const addr = rev("ikswezsilet") + "\u0040" + rev("moc.liamg");
+  document.querySelectorAll(".js-mail").forEach(a => { a.href = "mailto:" + addr; if (a.dataset.show) a.textContent = addr; });
+})();
+
+// --- graf 3D w stylu Obsidiana (3D Graph): planety połączone siłami ---
+(function () {
+  const cv = document.getElementById("graph"), ctx = cv.getContext("2d"), card = document.getElementById("card");
+  const C = {me: "#ffffff", talent: "#5eead4", org: "#d0d0d0", edu: "#d0d0d0", sk: "#8a8a8a", tool: "#5c5c5c", role: "#b0b0b0"};
+  const N = [
+    {id: "me", g: "me", t: "Marek Teliszewski", d: "Analityk biznesowy · koordynator wdrożeń IT", p: ["Gliwice · zdalnie lub hybrydowo na Śląsku", "Angielski B2 w rozmowie, C1 w dokumentacji"]},
+    {id: "talents", g: "talent", t: "Talenty", d: "Sposób myślenia i działania", p: ["Łączenie wiedzy z wielu obszarów", "Porządkowanie złożonych procesów", "Przekładanie technologii na wynik biznesowy", "Dowożenie i przekazywanie wiedzy"]},
+    {id: "t_dots", g: "talent", t: "Łączenie kropek", p: ["Dostrzeganie zależności między ludźmi, procesami, danymi i systemami"]},
+    {id: "t_process", g: "talent", t: "Myślenie procesowe", p: ["Od problemu i stanu AS-IS do wykonalnego procesu TO-BE"]},
+    {id: "t_value", g: "talent", t: "Technologia → wartość biznesowa", p: ["Dobór i wdrażanie technologii, która rozwiązuje realny problem"]},
+    {id: "t_delivery", g: "talent", t: "Dowożenie do końca", p: ["Przejmowanie trudnych tematów i doprowadzanie ich do działającego rozwiązania oraz odbioru"]},
+    {id: "t_translate", g: "talent", t: "Tłumaczenie biznes ↔ IT", p: ["Zamiana potrzeb klienta na wymagania, procesy, konfigurację i zadania techniczne"]},
+    {id: "t_knowledge", g: "talent", t: "Upraszczanie i przekazywanie wiedzy", p: ["Szkolenia około 700 osób, e-learning, dokumentacja i materiały wdrożeniowe"]},
+    {id: "t_complex", g: "talent", t: "Koordynacja złożoności", p: ["Łączenie wielu interesariuszy, jednostek, integracji i terminów w jeden plan działania"]},
+    {id: "micomp", g: "org", t: "Micomp Systemy Komputerowe mgr inż. Nowak, Szymura", d: "08.2025 – obecnie", p: ["Wdrożenie KSeF w 22 jednostkach sektora publicznego", "Narzędzia do testów faktur, skrypty Keycloak", "Obieg dokumentów, budżet miasta"]},
+    {id: "polcab", g: "org", t: "POLCAB LOGISTICA Sp. z o.o.", d: "06.2016 – 07.2025", p: ["Procesy spedycyjne, TMS i WMS", "Klienci B2B, negocjacje, zespół do 2 osób"]},
+    {id: "gamon", g: "org", t: "Polcab N. Gamoń sp. jawna / Gamoń Trucks Sp. z o.o.", d: "11.2013 – 08.2025", p: ["Doradztwo operacyjne, transport ponadgabarytowy", "Optymalizacja kosztów, łańcuch dostaw"]},
+    {id: "raben", g: "org", t: "Raben Polska Sp. z o.o.", d: "09.2009 – 01.2014", p: ["Isuzu/GM – milk run z 4 krajów", "Philips – wahadła z 6 krajów", "Audytor wewnętrzny ISO"]},
+    {id: "wsb", g: "edu", t: "WSB Merito – informatyka", d: "2025 – 2027 (planowane ukończenie)"},
+    {id: "mwslit", g: "edu", t: "Międzynarodowa Wyższa Szkoła Logistyki i Transportu we Wrocławiu", d: "Logistyka · 2006 – 2009"},
+    {id: "c_gpm", g: "edu", t: "Google Project Management", d: "Certyfikat · 2025 (Coursera)"},
+    {id: "c_gh", g: "edu", t: "GitHub Foundations", d: "Certyfikat · 2025"},
+    {id: "ksef", g: "sk", t: "KSeF i e-faktury", p: ["API KSeF, schemat XML, 22 jednostki"]},
+    {id: "ba", g: "sk", t: "Analiza wymagań", p: ["Specyfikacje, user stories, backlog"]},
+    {id: "bpmn", g: "sk", t: "Procesy · BPMN / UML", p: ["AS-IS / TO-BE, Camunda, Eximee"]},
+    {id: "test", g: "sk", t: "Testy · UAT", p: ["Testy oprogramowania, pierwsze narzędzie do testów faktur KSeF"]},
+    {id: "integ", g: "sk", t: "Integracje i konfiguracja", p: ["API, XML, Keycloak, automatyczna instalacja środowisk"]},
+    {id: "train", g: "sk", t: "Szkolenia · e-learning", p: ["~700 osób, kurs w Web2Learn", "Szkolenie nowych pracowników w Rabenie"]},
+    {id: "client", g: "sk", t: "Obsługa kluczowych klientów", p: ["Ok. 50 osób kontaktowych po stronie JST", "Isuzu/GM, Philips, klienci B2B"]},
+    {id: "pm", g: "sk", t: "Koordynacja projektów", p: ["Harmonogram, priorytety, Agile / Scrum", "Własne narzędzie w Excelu"]},
+    {id: "logi", g: "sk", t: "Planowanie transportu międzynarodowego", p: ["15+ lat, Isuzu/GM, Philips"]},
+    {id: "lanes", g: "sk", t: "Uruchamianie połączeń FTL i drobnicowych", p: ["Międzynarodowe połączenia całopojazdowe (FTL) i drobnicowe"]},
+    {id: "cost", g: "sk", t: "Analiza kosztów · negocjacje", p: ["Opłaty drogowe w UE, warunki z kontrahentami"]},
+    {id: "iso", g: "sk", t: "Audyt wewnętrzny ISO", p: ["Dokumentowanie procesów, zgodność"]},
+    {id: "ai", g: "sk", t: "AI i automatyzacja", p: ["Claude, ChatGPT, skrypty"]},
+    {id: "infra", g: "sk", t: "Linux i serwery", p: ["Linux Debian, Proxmox VE (podstawy)", "SSH, RDP, Tailscale"]},
+    {id: "us", g: "tool", t: "User stories"}, {id: "camunda", g: "tool", t: "Camunda"}, {id: "apixml", g: "tool", t: "API / XML"},
+    {id: "keycloak", g: "tool", t: "Keycloak"}, {id: "eurob", g: "tool", t: "EUROBUDŻET OnLine"}, {id: "kan", g: "tool", t: "KAN ERP"},
+    {id: "jira", g: "tool", t: "Jira"}, {id: "confl", g: "tool", t: "Confluence"}, {id: "excel", g: "tool", t: "Excel (zaawansowany)"},
+    {id: "pbi", g: "tool", t: "Power BI"}, {id: "sql", g: "tool", t: "SQL (podstawy)"}, {id: "git", g: "tool", t: "Git"},
+    {id: "agile", g: "tool", t: "Agile / Scrum"}, {id: "gpt", g: "tool", t: "Claude / ChatGPT"}, {id: "w2l", g: "tool", t: "Web2Learn (e-learning)"},
+    {id: "video", g: "tool", t: "Nagrania i montaż wideo"}, {id: "scripts", g: "tool", t: "Skrypty instalacyjne"},
+    {id: "obs", g: "tool", t: "Obsidian"}, {id: "trello", g: "tool", t: "Trello"}, {id: "debian", g: "tool", t: "Linux Debian (podstawy)"},
+    {id: "proxmox", g: "tool", t: "Proxmox VE (podstawy)"}, {id: "ssh", g: "tool", t: "SSH / RDP / Tailscale"}, {id: "tms", g: "tool", t: "TMS / WMS"},
+    {id: "oversize", g: "tool", t: "Transport ponadgabarytowy"}, {id: "milk", g: "tool", t: "Milk run"}, {id: "eng", g: "tool", t: "Angielski B2/C1"},
+    {id: "r_ba", g: "role", t: "Analityk biznesowy / systemowy"},
+    {id: "r_pm", g: "role", t: "Koordynator wdrożeń IT"},
+    {id: "r_pub", g: "role", t: "Sektor publiczny · ERP"},
+  ];
+  const L = [
+    ["me","talents"],["talents","t_dots"],["talents","t_process"],["talents","t_value"],["talents","t_delivery"],["talents","t_translate"],["talents","t_knowledge"],["talents","t_complex"],
+    ["t_dots","ba"],["t_dots","integ"],["t_dots","client"],["t_dots","pm"],
+    ["t_process","bpmn"],["t_process","ba"],["t_process","logi"],["t_process","pm"],
+    ["t_value","integ"],["t_value","ai"],["t_value","ksef"],["t_value","client"],
+    ["t_delivery","pm"],["t_delivery","test"],["t_delivery","micomp"],
+    ["t_translate","ba"],["t_translate","client"],["t_translate","integ"],
+    ["t_knowledge","train"],["t_knowledge","w2l"],["t_knowledge","video"],
+    ["t_complex","pm"],["t_complex","ksef"],["t_complex","logi"],
+    ["me","micomp"],["me","polcab"],["me","gamon"],["me","raben"],["me","wsb"],["me","mwslit"],["me","r_ba"],["me","r_pm"],["me","r_pub"],["me","eng"],
+    ["micomp","ksef"],["micomp","ba"],["micomp","bpmn"],["micomp","test"],["micomp","integ"],["micomp","train"],["micomp","client"],["micomp","pm"],["micomp","ai"],
+    ["polcab","bpmn"],["polcab","ba"],["polcab","client"],["polcab","logi"],["polcab","cost"],["polcab","pm"],
+    ["gamon","logi"],["gamon","cost"],["gamon","client"],["gamon","pm"],
+    ["raben","logi"],["raben","client"],["raben","iso"],["raben","train"],
+    ["wsb","integ"],["wsb","ai"],["wsb","infra"],["mwslit","logi"],["lanes","logi"],["lanes","r_pm"],["c_gpm","pm"],["c_gpm","me"],["c_gh","git"],["c_gh","me"],
+    ["ba","r_ba"],["bpmn","r_ba"],["test","r_ba"],["ai","r_ba"],
+    ["pm","r_pm"],["train","r_pm"],["client","r_pm"],["integ","r_pm"],
+    ["ksef","r_pub"],["integ","r_pub"],["iso","r_pub"],
+    ["us","ba"],["camunda","bpmn"],["apixml","integ"],["apixml","ksef"],["keycloak","integ"],["keycloak","micomp"],
+    ["eurob","micomp"],["eurob","ksef"],["kan","micomp"],["jira","pm"],["jira","ba"],["confl","ba"],["excel","pm"],["excel","cost"],
+    ["pbi","ba"],["sql","ba"],["git","ai"],["agile","pm"],["gpt","ai"],["w2l","train"],["video","train"],["scripts","integ"],["scripts","ai"],
+    ["obs","pm"],["trello","pm"],["debian","infra"],["proxmox","infra"],["ssh","infra"],["infra","integ"],
+    ["tms","polcab"],["tms","logi"],["oversize","gamon"],["oversize","logi"],["milk","raben"],["milk","logi"],
+  ];
+  const by = Object.fromEntries(N.map(n => [n.id, n]));
+  const nb = Object.fromEntries(N.map(n => [n.id, new Set()]));
+  L.forEach(([a, b]) => { nb[a].add(b); nb[b].add(a); });
+  N.forEach(n => { n.deg = nb[n.id].size; n.r = n.g === "me" ? 9 : n.id === "talents" ? 10 : n.g === "talent" ? 6 : n.g === "tool" ? 3 : 3 + Math.sqrt(n.deg) * 1.3; });
+  const reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1, hover = null, sel = null, alpha = 1;
+  let rotY = 0.6, rotX = -0.25, zoom = 1, autoRot = !reduceM, P = [], Rs = 0, fitK = 0, fitX = 0;
+
+  function size() {
+    const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  // start: losowe punkty na kuli, "ja" w środku
+  N.forEach(n => {
+    if (n.g === "me") { n.x = n.y = n.z = 0; }
+    else { const u = Math.random() * 2 - 1, th = Math.random() * 6.283, rr = 120 + Math.random() * 60, q = Math.sqrt(1 - u * u);
+      n.x = rr * q * Math.cos(th); n.y = rr * u; n.z = rr * q * Math.sin(th); }
+    n.vx = n.vy = n.vz = 0;
+  });
+
+  // fizyka w 3D: odpychanie, sprężyny, przyciąganie do środka
+  function step() {
+    const k = 112;
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const a = N[i], b = N[j]; let dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+      const d2 = dx * dx + dy * dy + dz * dz || 1, d = Math.sqrt(d2), f = (k * k) / d2 * 2.15;
+      dx /= d; dy /= d; dz /= d;
+      a.vx -= dx * f; a.vy -= dy * f; a.vz -= dz * f; b.vx += dx * f; b.vy += dy * f; b.vz += dz * f;
+    }
+    L.forEach(([ia, ib]) => { const a = by[ia], b = by[ib]; const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.hypot(dx, dy, dz) || 1;
+      const len = (a.g === "me" || b.g === "me") ? k * 2.15 : (a.g === "tool" || b.g === "tool") ? k * 0.78 : k * 1.2, f = (d - len) * 0.014;
+      a.vx += dx / d * f; a.vy += dy / d * f; a.vz += dz / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f; b.vz -= dz / d * f; });
+    N.forEach(n => {
+      if (n.g === "me") { n.x *= .9; n.y *= .9; n.z *= .9; n.vx = n.vy = n.vz = 0; return; }
+      n.vx -= n.x * 0.0015; n.vy -= n.y * 0.0015; n.vz -= n.z * 0.0015;
+      n.vx *= 0.8; n.vy *= 0.8; n.vz *= 0.8;
+      n.x += n.vx * alpha; n.y += n.vy * alpha; n.z += n.vz * alpha;
+    });
+    alpha = Math.max(0.02, alpha * 0.992);
+  }
+
+  // obrót kamery i rzut perspektywiczny
+  function project() {
+    const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+    const R = Math.sqrt(N.reduce((a, n) => a + n.x * n.x + n.y * n.y + n.z * n.z, 0) / N.length) * 1.55 || 1;
+    Rs = Rs ? Rs + (R - Rs) * 0.05 : R;
+    const cam = Rs * 3.2, fov = cam, nodeSc = Math.min(W, H) / 430 * Math.sqrt(zoom);
+    if (!fitK) { fitK = 0.5 * Math.min(W, H) / Rs; fitX = fitK; }
+    const sc = fitK * zoom, scX = fitX * zoom;
+    let ext = 0, extX = 0;
+    P = N.map(n => {
+      const x1 = n.x * cy - n.z * sy, z1 = n.x * sy + n.z * cy;
+      const y2 = n.y * cx - z1 * sx, z2 = n.y * sx + z1 * cx;
+      const p = fov / Math.max(cam + z2, cam * 0.25);
+      ext = Math.max(ext, Math.abs(y2 * p * fitK) / (H / 2 - 44)); extX = Math.max(extX, Math.abs(x1 * p * fitX) / (W / 2 - (W < 600 ? 24 : 80)));
+      return {n, X: W / 2 + x1 * p * scX, Y: H / 2 + 12 + y2 * p * sc, s: p * nodeSc, z: z2};
+    });
+    if (ext > 0) fitK += (fitK / ext - fitK) * 0.06; // dopasuj całość do okna
+    if (extX > 0) fitX += (Math.min(fitX / extX, fitK * 1.7) - fitX) * 0.06; // i rozciągnij na szerokość
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const f = hover || sel, act = f ? new Set([f.id, ...nb[f.id]]) : null;
+    const pm = Object.fromEntries(P.map(p => [p.n.id, p]));
+    const zs = P.map(p => p.z), zmin = Math.min(...zs), zmax = Math.max(...zs);
+    const depth = z => 1 - (z - zmin) / ((zmax - zmin) || 1) * 0.65; // bliżej = jaśniej
+    L.forEach(([ia, ib]) => { const a = pm[ia], b = pm[ib], on = f && (ia === f.id || ib === f.id);
+      const dp = (depth(a.z) + depth(b.z)) / 2;
+      ctx.strokeStyle = on ? "rgba(255,255,255,.9)" : `rgba(160,160,160,${f ? .07 : .32 * dp})`;
+      ctx.lineWidth = on ? 1.8 : 1; ctx.beginPath(); ctx.moveTo(a.X, a.Y); ctx.lineTo(b.X, b.Y); ctx.stroke(); });
+    const labels = [];
+    [...P].sort((a, b) => b.z - a.z).forEach(p => {
+      const n = p.n, col = C[n.g], r = Math.max(0.8, n.r * p.s * 1.15), dim = act && !act.has(n.id);
+      ctx.globalAlpha = (dim ? 0.15 : 1) * depth(p.z);
+      if (n.g === "role") { ctx.fillStyle = "#000"; ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, 6.283); ctx.fill(); ctx.stroke(); }
+      else { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, 6.283); ctx.fill(); }
+      const small = W < 600, showLabel = act ? act.has(n.id) : (n.g === "me" || n.g === "talent" || n.g === "org" || n.g === "role") && depth(p.z) > .45;
+      if (showLabel) labels.push({n, p, r, a: ctx.globalAlpha,
+        prio: n === f ? 0 : n.g === "me" ? 1 : n.id === "talents" ? 2 : act ? 3 : n.g === "talent" ? 4 : n.g === "org" ? 5 : n.g === "role" ? 6 : 7});
+      ctx.globalAlpha = 1;
+    });
+    // podpisy bez nachodzenia: ważniejsze pierwsze, kolejne szukają wolnego miejsca
+    const placed = [], small = W < 600;
+    labels.sort((a, b) => a.prio - b.prio).forEach(L => {
+      const {n, p, r} = L;
+      ctx.font = (n.g === "me" ? "600 15px " : (small ? "12px " : "14px ")) + "system-ui, sans-serif";
+      const txt = short(n.t), w = ctx.measureText(txt).width, h = 16;
+      const tries = [[0, r + 14], [0, -r - 6], [w / 2 + r + 4, 4], [-w / 2 - r - 4, 4], [0, r + 28], [0, -r - 20]];
+      for (const [dx, dy] of tries) {
+        const lx = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, p.X + dx)), ly = p.Y + dy;
+        const box = {x1: lx - w / 2 - 2, x2: lx + w / 2 + 2, y1: ly - h + 2, y2: ly + 3};
+        if (placed.some(q => box.x1 < q.x2 && box.x2 > q.x1 && box.y1 < q.y2 && box.y2 > q.y1)) continue;
+        placed.push(box);
+        ctx.globalAlpha = L.a; ctx.fillStyle = n === (hover || sel) ? "#ffffff" : "#ececec"; ctx.textAlign = "center";
+        ctx.fillText(txt, lx, ly); ctx.globalAlpha = 1;
+        break;
+      }
+    });
+  }
+  function shade(hex) { const v = parseInt(hex.slice(1), 16), r = (v >> 16) * .35, g = (v >> 8 & 255) * .35, b = (v & 255) * .35; return `rgb(${r|0},${g|0},${b|0})`; }
+  function short(t) { const max = W < 500 ? 24 : 34; return t.length > max ? t.slice(0, max - 1) + "…" : t; }
+
+  const ORGS = ["micomp", "polcab", "gamon", "raben"], jobs = [...document.querySelectorAll(".job[data-org]")];
+  let lastFocus = null;
+  function relatedOrgs(id) {
+    if (!id || id === "me") return null;
+    if (by[id] && by[id].g === "talent") return new Set(ORGS);
+    if (ORGS.includes(id)) return new Set([id]);
+    const out = new Set();
+    nb[id].forEach(x => { if (ORGS.includes(x)) out.add(x); else if (x !== "me") nb[x].forEach(y => { if (ORGS.includes(y)) out.add(y); }); });
+    return out;
+  }
+  function filterJobs(force = false) {
+    const f = sel, id = f ? f.id : "";
+    const focusKey = id;
+    if (!force && focusKey === lastFocus) return; lastFocus = focusKey;
+    const rel = id === "me" ? new Set(ORGS) : relatedOrgs(id);
+    jobs.forEach(j => { const on = !!rel && rel.has(j.dataset.org); j.classList.toggle("dim", !!rel && !on); j.classList.toggle("hl", on); });
+  }
+  function loop() { step(); if (autoRot && !down) rotY += 0.0025; project(); draw(); filterJobs(); requestAnimationFrame(loop); }
+  function pick(e) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bz = 1e9; P.forEach(p => { const rr = p.n.r * p.s * 1.15 + 8; if (Math.hypot(p.X - x, p.Y - y) < rr && p.z < bz) { bz = p.z; best = p.n; } }); return best; }
+  let hoverHideTimer = null;
+  function hideHoverCardSoon() {
+    clearTimeout(hoverHideTimer);
+    hoverHideTimer = setTimeout(() => { if (!sel) card.classList.remove("on"); }, 1400);
+  }
+  function show(n) {
+    clearTimeout(hoverHideTimer);
+    sel = n; if (!n) { card.classList.remove("on"); return; }
+    card.innerHTML = `<button aria-label="Zamknij">×</button><b>${n.t}</b>${n.d ? `<small>${n.d}</small>` : ""}${n.p ? `<ul>${n.p.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}`;
+    card.classList.add("on"); card.querySelector("button").onclick = () => show(null);
+  }
+  // obrót przeciąganiem, zoom kółkiem lub dwoma palcami, stuknięcie = szczegóły
+  let down = null, moved = 0, pinch = null; const ptrs = new Map();
+  cv.addEventListener("pointerdown", e => { ptrs.set(e.pointerId, e); cv.setPointerCapture(e.pointerId); down = {x: e.clientX, y: e.clientY}; moved = 0; cv.classList.add("drag");
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: zoom}; } });
+  cv.addEventListener("pointermove", e => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, e);
+    if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; zoom = Math.max(.5, Math.min(2.5, pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d)); moved = 99; return; }
+    if (down) { const dx = e.clientX - down.x, dy = e.clientY - down.y; moved += Math.abs(dx) + Math.abs(dy);
+      rotY += dx * 0.008; if (e.pointerType !== "touch") rotX = Math.max(-1.3, Math.min(1.3, rotX + dy * 0.008));
+      down = {x: e.clientX, y: e.clientY}; if (moved > 6) autoRot = false; }
+    else {
+      const next = pick(e);
+      if (next !== hover) {
+        hover = next;
+        if (!sel) {
+          if (hover) {
+            clearTimeout(hoverHideTimer);
+            card.innerHTML = `<b>${hover.t}</b>${hover.d ? `<small>${hover.d}</small>` : ""}${hover.p ? `<ul>${hover.p.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}`;
+            card.classList.add("on");
+          } else hideHoverCardSoon();
+        }
+      }
+      cv.style.cursor = hover ? "pointer" : "grab";
+    } });
+  function up(e) { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+    if (down && moved < 6) show(pick(e)); if (ptrs.size === 0) { down = null; cv.classList.remove("drag"); } }
+  cv.addEventListener("pointerup", up);
+  cv.addEventListener("pointercancel", e => { moved = 99; up(e); });
+  cv.addEventListener("pointerleave", () => { hover = null; if (!sel) hideHoverCardSoon(); });
+  cv.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom = Math.max(.5, Math.min(2.5, zoom * (e.deltaY < 0 ? 1.1 : 0.9))); }, {passive: false});
+  cv.addEventListener("dblclick", () => { autoRot = !reduceM; });
+  addEventListener("resize", () => { size(); fitK = 0; });
+  loop();
+})();
+
+// --- telefon odkrywany dopiero po kliknięciu (nie ma go w kodzie strony) ---
+(function () {
+  const t = document.getElementById("tel");
+  t.addEventListener("click", e => {
+    if (t.dataset.on) return;
+    e.preventDefault();
+    const n = ["081", "190", "406", "84+"].join(" ").split("").reverse().join("");
+    t.textContent = n; t.href = "tel:" + n.replace(/ /g, ""); t.dataset.on = "1";
+  });
+})();
+
+</script>
+</body>
+</html>
