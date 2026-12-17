@@ -58,6 +58,22 @@
   :root { interpolate-size: allow-keywords; }
   .job::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; }
   .job[open]::details-content { height: auto; }
+  .case { margin-top: 40px; }
+  .case h2 { margin: 0 0 4px; }
+  .case .sub { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .case-grid > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .case-grid h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+  .case-grid ul { margin: 0; padding-left: 18px; color: #d6d6d6; font-size: 15px; }
+  .case-grid li + li { margin-top: 6px; }
+  .case-grid strong { color: #fff; font-weight: 600; }
+  @media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } }
+  .extra { margin-top: 34px; }
+  .extra ul { margin: 0; padding-left: 18px; color: #d6d6d6; font-size: 15px; }
+  .extra li + li { margin-top: 6px; }
+  .extra li b { color: var(--text); font-weight: 600; }
+  .extra .when { color: var(--muted); }
+  .extra h3 { font-size: 15px; margin: 14px 0 6px; }
   .skills { margin-top: 34px; }
   .skills dl { margin: 0; }
   .skills dt { color: var(--text); font-weight: 600; font-size: 15px; margin-top: 12px; }
@@ -143,6 +159,39 @@
     </div>
   </header>
 
+  <section class="case" aria-labelledby="case-title">
+    <h2 id="case-title">Wdrożenie KSeF – jak to wyglądało</h2>
+    <p class="sub">Micomp · koordynator projektu i analityk biznesowy</p>
+    <div class="case-grid">
+      <div>
+        <h3>Sytuacja</h3>
+        <ul>
+          <li>KSeF w <strong>20 jednostkach samorządu terytorialnego i 2 urzędach marszałkowskich</strong>, ok. 700 użytkowników.</li>
+          <li>Oprogramowanie ruszyło <strong>3 dni po starcie KSeF</strong> i jeszcze nie w pełnym zakresie z umów.</li>
+          <li>Firma nie miała narzędzia do zarządzania projektem.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Co zrobiłem</h3>
+        <ul>
+          <li>Prowadziłem harmonogram i priorytety oraz uzgadniałem kolejne etapy z klientami.</li>
+          <li>Wymagania, specyfikacje i user stories dla zespołu programistów; procesy AS-IS/TO-BE w BPMN.</li>
+          <li>Konfiguracja, integracje z API KSeF i systemami dziedzinowymi JST, testy UAT.</li>
+          <li>Uruchamiałem system w jednostkach na bieżąco; postęp w każdej jednostce śledziłem we własnym narzędziu w Excelu.</li>
+          <li>Byłem jedyną osobą kontaktową dla ok. 50 osób po stronie klientów i odpowiadałem na wielogodzinnej weryfikacji systemu przed 9-osobowym zespołem urzędu marszałkowskiego.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Wynik</h3>
+        <ul>
+          <li><strong>Wszystkie 22 jednostki doprowadzone do odbioru</strong> – 5 miesięcy od planu do odbioru.</li>
+          <li><strong>~700 użytkowników</strong> przeszkolonych na zdalnych prezentacjach.</li>
+          <li>Kurs e-learningowy (Web2Learn, instrukcje i nagrania wideo) stał się <strong>główną bazą wiedzy firmy dla klientów</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="graph-sec" aria-labelledby="cv-title">
     <div class="gl">
     <aside class="jobs" id="jobs">
@@ -208,6 +257,22 @@
         <dt>Angielski</dt>
         <dd>B2 w rozmowie, C1 w czytaniu i pracy z dokumentacją techniczną.</dd>
       </dl>
+    </section>
+    <section class="extra" aria-labelledby="edu-title">
+      <h2 id="edu-title">Wykształcenie i certyfikaty</h2>
+      <ul>
+        <li><b>WSB Merito · informatyka</b> <span class="when">· 2025 – 2027 (planowane ukończenie)</span></li>
+        <li><b>MWSLiT Wrocław · logistyka</b> <span class="when">· 2006 – 2009</span></li>
+        <li><b>Foundations of Project Management</b> (Google / Coursera) <span class="when">· 2025</span></li>
+        <li><b>GitHub Foundations</b> <span class="when">· 2025</span></li>
+      </ul>
+    </section>
+    <section class="extra" aria-labelledby="proj-title">
+      <h2 id="proj-title">Projekty prywatne</h2>
+      <ul>
+        <li><b>Ta strona</b> – własny serwer w OVHcloud: nginx, certyfikat Let's Encrypt, wdrażanie z repozytorium jednym poleceniem. Przygotowana z pomocą AI (Claude), wdrażam i utrzymuję ją sam. Kod: <a href="https://github.com/teli777/teliszewski.pl">github.com/teli777/teliszewski.pl</a></li>
+        <li><b>Domowe laboratorium</b> – Proxmox VE i Linux Debian (podstawy), zdalny dostęp przez Tailscale (VPN), SSH i RDP.</li>
+      </ul>
     </section>
     </aside>
     <div class="map-col">
