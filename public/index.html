@@ -19,25 +19,25 @@
 <meta name="description" content="Marek Teliszewski – analityk biznesowy i koordynator wdrożeń IT. Wdrożenie KSeF w 22 jednostkach sektora publicznego, ~700 użytkowników. Gliwice, praca zdalna lub hybrydowa.">
 <style>
   :root {
-    --bg: #000000; --panel: #0d0d0d; --line: #2a2a2a; --text: #ffffff; --muted: #9a9a9a;
+    --bg: #121212; --panel: #1a1a1a; --line: #333333; --text: #ececec; --body: #d0d0d0; --strong: #f5f5f5; --muted: #a3a3a3;
     --l0: #ffffff; --l1: #bdbdbd; --l2: #ffffff; --accent: #5eead4;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); }
   .wrap { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
 
   header { padding: 48px 0 12px; }
   h1 { font-size: clamp(30px, 5vw, 48px); margin: 0; letter-spacing: -.02em; }
   .role { color: var(--accent); font-weight: 600; font-size: clamp(16px, 2.4vw, 20px); margin: 6px 0 14px; }
-  .lead { max-width: 820px; color: #d6d6d6; font-size: 17px; margin: 0 0 18px; }
-  .lead strong { color: #fff; }
+  .lead { max-width: 820px; color: var(--body); font-size: 17px; margin: 0 0 18px; }
+  .lead strong { color: var(--strong); }
   .top { max-width: 900px; }
   
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--accent); }
-  .btn.primary { background: var(--accent); color: #000000; }
+  .btn.primary { background: var(--accent); color: #121212; }
   .btn.ghost { color: var(--accent); background: none; }
   .btn:hover { box-shadow: 0 0 0 3px rgba(94, 234, 212, .16); }
   .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -64,12 +64,12 @@
   .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .case-grid > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
   .case-grid h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
-  .case-grid ul { margin: 0; padding-left: 18px; color: #d6d6d6; font-size: 15px; }
+  .case-grid ul { margin: 0; padding-left: 18px; color: var(--body); font-size: 15px; }
   .case-grid li + li { margin-top: 6px; }
-  .case-grid strong { color: #fff; font-weight: 600; }
+  .case-grid strong { color: var(--strong); font-weight: 600; }
   @media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } }
   .extra { margin-top: 34px; }
-  .extra ul { margin: 0; padding-left: 18px; color: #d6d6d6; font-size: 15px; }
+  .extra ul { margin: 0; padding-left: 18px; color: var(--body); font-size: 15px; }
   .extra li + li { margin-top: 6px; }
   .extra li b { color: var(--text); font-weight: 600; }
   .extra .when { color: var(--muted); }
@@ -79,7 +79,7 @@
   .skills dl { margin: 0; }
   .skills dt { color: var(--text); font-weight: 600; font-size: 15px; margin-top: 12px; }
   .skills dt:first-child { margin-top: 0; }
-  .skills dd { margin: 2px 0 0; color: #d6d6d6; font-size: 15px; }
+  .skills dd { margin: 2px 0 0; color: var(--body); font-size: 15px; }
   .gl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
   .map-col { grid-column: 1; grid-row: 1; position: sticky; top: 16px; }
   .jobs { grid-column: 2; grid-row: 1; }
@@ -92,7 +92,7 @@
   .graph-sec { margin-top: 36px; }
   .graph-sec h2 { margin-bottom: 4px; }
   .graph-wrap { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 45%, #161616 0%, #000000 70%); }
+    background: radial-gradient(ellipse at 50% 45%, #202020 0%, #121212 70%); }
   #graph { display: block; width: 100%; height: min(900px, calc(100vh - 110px)); min-height: 520px; cursor: grab; touch-action: pan-y; }
   #graph.drag { cursor: grabbing; }
   .legend { position: absolute; left: 12px; top: 10px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); pointer-events: none; }
@@ -103,12 +103,12 @@
   .gcard.on { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; transition-delay: 0s; }
   .gcard b { display: block; font-size: 15px; }
   .gcard small { color: var(--accent); }
-  .gcard ul { margin: 6px 0 0; padding-left: 18px; color: #d6d6d6; }
+  .gcard ul { margin: 6px 0 0; padding-left: 18px; color: var(--body); }
   .gcard button { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; }
   @media (max-width: 860px) { #graph { height: 60vh; height: 60svh; min-height: 360px; max-height: 560px; } }
   .about { margin-top: 30px; max-width: 900px; }
-  .about p { color: #d6d6d6; font-size: 16px; margin: 0 0 12px; }
-  .about strong { color: #fff; font-weight: 600; }
+  .about p { color: var(--body); font-size: 16px; margin: 0 0 12px; }
+  .about strong { color: var(--strong); font-weight: 600; }
   .about .seek { color: var(--text); font-weight: 600; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 28px 0 8px; }
   .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
@@ -121,7 +121,8 @@
   .job { border-left: 2px solid var(--line); padding: 2px 0 2px 16px; margin: 0 0 22px; }
   .job h3 { margin: 0; font-size: 17px; }
   .job .meta { display: block; color: var(--muted); font-size: 14px; }
-  .job ul { margin: 6px 0 0; padding-left: 18px; color: #d6d6d6; }
+  .job ul { margin: 6px 0 0; padding-left: 18px; color: var(--body); }
+  .job .desc { margin: 6px 0 0; color: var(--body); }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
   .chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 4px 12px; font-size: 14px; }
@@ -169,23 +170,23 @@
     <div class="jobs-head"><h2 id="skills-title">Umiejętności</h2><button type="button" class="linkbtn" id="toggle-all">Rozwiń wszystko</button></div>
     <details class="job">
       <summary><h3>Analiza biznesowa</h3></summary>
-      <ul><li>Analiza wymagań, user stories, BPMN i UML, modelowanie AS-IS i TO-BE (Camunda, Eximee), backlog, UAT.</li></ul>
+      <p class="desc">Analiza wymagań, user stories, BPMN i UML, modelowanie AS-IS i TO-BE (Camunda, Eximee), backlog, UAT.</p>
     </details>
     <details class="job">
       <summary><h3>Zarządzanie projektami</h3></summary>
-      <ul><li>Harmonogramy, koordynacja prac zespołu, zarządzanie ryzykiem i raportowanie do interesariuszy. Agile, Scrum i model hybrydowy (Agile + Waterfall).</li></ul>
+      <p class="desc">Harmonogramy, koordynacja prac zespołu, zarządzanie ryzykiem i raportowanie do interesariuszy. Agile, Scrum i model hybrydowy (Agile + Waterfall).</p>
     </details>
     <details class="job">
       <summary><h3>Systemy i narzędzia</h3></summary>
-      <ul><li>KSeF, EUROBUDŻET OnLine, KAN ERP, Keycloak, TMS, WMS. Excel (zaawansowany), Power BI, Jira, Confluence, Trello, Git, Obsidian, SQL (podstawy).</li></ul>
+      <p class="desc">KSeF, EUROBUDŻET OnLine, KAN ERP, Keycloak, TMS, WMS. Excel (zaawansowany), Power BI, Jira, Confluence, Trello, Git, Obsidian, SQL (podstawy).</p>
     </details>
     <details class="job">
       <summary><h3>AI i IT</h3></summary>
-      <ul><li>ChatGPT, Claude, Gemini, Grok w analizie, dokumentacji i szkoleniach; agenci AI (Hermes Agent); modele lokalne w Ollama (DeepSeek, Qwen). Własny serwer do AI w domu i serwery w OVH wynajmowane na godziny: Linux (Debian, Ubuntu), Proxmox, Tailscale, SSH.</li></ul>
+      <p class="desc">ChatGPT, Claude, Gemini, Grok w analizie, dokumentacji i szkoleniach; agenci AI (Hermes Agent); modele lokalne w Ollama (DeepSeek, Qwen). Własny serwer do AI w domu i serwery w OVH wynajmowane na godziny: Linux (Debian, Ubuntu), Proxmox, Tailscale, SSH.</p>
     </details>
     <details class="job">
       <summary><h3>Angielski</h3></summary>
-      <ul><li>B2 w rozmowie, C1 w czytaniu i pracy z dokumentacją techniczną.</li></ul>
+      <p class="desc">B2 w rozmowie, C1 w czytaniu i pracy z dokumentacją techniczną.</p>
     </details>
     </section>
     <div class="jobs-head"><h2 id="cv-title">Doświadczenie zawodowe</h2></div>
@@ -238,14 +239,14 @@
     <section class="extra" aria-labelledby="edu-title">
     <div class="jobs-head"><h2 id="edu-title">Wykształcenie i certyfikaty</h2></div>
     <details class="job">
-      <summary><h3>Wykształcenie</h3><span class="meta">WSB Merito, MWSLiT Wrocław</span></summary>
+      <summary><h3>Wykształcenie</h3></summary>
       <ul>
         <li><b>WSB Merito · informatyka</b> <span class="when">· 2025 – 2027 (planowane ukończenie)</span></li>
         <li><b>MWSLiT Wrocław · logistyka</b> <span class="when">· 2006 – 2009</span></li>
       </ul>
     </details>
     <details class="job">
-      <summary><h3>Certyfikaty</h3><span class="meta">Google / Coursera, GitHub · 2025</span></summary>
+      <summary><h3>Certyfikaty</h3></summary>
       <ul>
         <li><b>Foundations of Project Management</b> (Google / Coursera) <span class="when">· 2025</span></li>
         <li><b>GitHub Foundations</b> <span class="when">· 2025</span></li>
@@ -256,11 +257,11 @@
     <div class="jobs-head"><h2 id="proj-title">Projekty prywatne</h2></div>
     <details class="job">
       <summary><h3>Ta strona</h3></summary>
-      <ul><li>własny serwer w OVHcloud: nginx, certyfikat Let's Encrypt, wdrażanie z repozytorium jednym poleceniem. Przygotowana z pomocą AI (Claude), wdrażam i utrzymuję ją sam. Kod: <a href="https://github.com/teli777/teliszewski.pl">github.com/teli777/teliszewski.pl</a></li></ul>
+      <p class="desc">Własny serwer w OVHcloud: nginx, certyfikat Let's Encrypt, wdrażanie z repozytorium jednym poleceniem. Przygotowana z pomocą AI (Claude), wdrażam i utrzymuję ją sam.</p>
     </details>
     <details class="job">
       <summary><h3>Domowe laboratorium</h3></summary>
-      <ul><li>Proxmox VE i Linux Debian (podstawy), zdalny dostęp przez Tailscale (VPN), SSH i RDP.</li></ul>
+      <p class="desc">Własny serwer do AI: Proxmox VE, Linux Debian, modele lokalne w Ollama; zdalny dostęp przez Tailscale (VPN), SSH i RDP.</p>
     </details>
     </section>
     </aside>
@@ -269,7 +270,7 @@
     <p class="hint"><span class="mouse">Przeciągnij, żeby obracać. Kliknij kropkę, żeby zobaczyć szczegóły i powiązane stanowiska. Ctrl + kółko przybliża.</span><span class="touch">Przesuń palcem w bok, żeby obracać. Dotknij kropki, żeby zobaczyć szczegóły.</span></p>
     <div class="graph-wrap">
       <canvas id="graph" aria-label="Graf łączący firmy, kompetencje i role" role="img"></canvas>
-      <div class="legend"><span><i style="background:#ffffff"></i>ja</span><span><i style="background:#5eead4"></i>talenty</span><span><i style="background:#d0d0d0"></i>firmy, nauka, certyfikaty</span><span><i style="background:#8a8a8a"></i>kompetencje</span><span><i style="background:#5c5c5c"></i>narzędzia</span><span><i style="background:#000;border:1.5px solid #b0b0b0;box-sizing:border-box"></i>role</span></div>
+      <div class="legend"><span><i style="background:#ffffff"></i>ja</span><span><i style="background:#5eead4"></i>talenty</span><span><i style="background:#d0d0d0"></i>firmy, nauka, certyfikaty</span><span><i style="background:#8a8a8a"></i>kompetencje</span><span><i style="background:#5c5c5c"></i>narzędzia</span><span><i style="background:#121212;border:1.5px solid #b0b0b0;box-sizing:border-box"></i>role</span></div>
       <div class="gcard" id="card" aria-live="polite"></div>
     </div>
     </div>
@@ -443,7 +444,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     [...P].sort((a, b) => b.z - a.z).forEach(p => {
       const n = p.n, col = C[n.g], r = Math.max(0.8, n.r * p.s * 1.15), dim = act && !act.has(n.id);
       ctx.globalAlpha = (dim ? 0.15 : 1) * depth(p.z);
-      if (n.g === "role") { ctx.fillStyle = "#000"; ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, 6.283); ctx.fill(); ctx.stroke(); }
+      if (n.g === "role") { ctx.fillStyle = "#121212"; ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, 6.283); ctx.fill(); ctx.stroke(); }
       else { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, 6.283); ctx.fill(); }
       const small = W < 600, showLabel = act ? act.has(n.id) : (n.g === "me" || n.g === "talent" || n.g === "org" || n.g === "role") && depth(p.z) > .45;
       if (showLabel) labels.push({n, p, r, a: ctx.globalAlpha,
