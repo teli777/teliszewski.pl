@@ -74,7 +74,8 @@
   .extra li b { color: var(--text); font-weight: 600; }
   .extra .when { color: var(--muted); }
   .extra h3 { font-size: 15px; margin: 14px 0 6px; }
-  .skills { margin-top: 34px; }
+  .skills { margin-top: 0; }
+  #jobs > section + .jobs-head, #jobs .extra { margin-top: 26px; }
   .skills dl { margin: 0; }
   .skills dt { color: var(--text); font-weight: 600; font-size: 15px; margin-top: 12px; }
   .skills dt:first-child { margin-top: 0; }
@@ -194,7 +195,30 @@
   <section class="graph-sec" aria-labelledby="cv-title">
     <div class="gl">
     <aside class="jobs" id="jobs">
-    <div class="jobs-head"><h2 id="cv-title">Doświadczenie zawodowe</h2><button type="button" class="linkbtn" id="toggle-all">Rozwiń wszystko</button></div>
+    <section class="skills" aria-labelledby="skills-title">
+    <div class="jobs-head"><h2 id="skills-title">Umiejętności</h2><button type="button" class="linkbtn" id="toggle-all">Rozwiń wszystko</button></div>
+    <details class="job">
+      <summary><h3>Analiza biznesowa</h3></summary>
+      <ul><li>Analiza wymagań, user stories, BPMN i UML, modelowanie AS-IS i TO-BE (Camunda, Eximee), backlog, UAT.</li></ul>
+    </details>
+    <details class="job">
+      <summary><h3>Zarządzanie projektami</h3></summary>
+      <ul><li>Harmonogramy, koordynacja prac zespołu, zarządzanie ryzykiem i raportowanie do interesariuszy. Agile, Scrum i model hybrydowy (Agile + Waterfall).</li></ul>
+    </details>
+    <details class="job">
+      <summary><h3>Systemy i narzędzia</h3></summary>
+      <ul><li>KSeF, EUROBUDŻET OnLine, KAN ERP, Keycloak, TMS, WMS. Excel (zaawansowany), Power BI, Jira, Confluence, Trello, Git, Obsidian, SQL (podstawy).</li></ul>
+    </details>
+    <details class="job">
+      <summary><h3>AI i IT</h3></summary>
+      <ul><li>ChatGPT, Claude, Gemini, Grok w analizie, dokumentacji i szkoleniach; agenci AI (Hermes Agent); modele lokalne w Ollama (DeepSeek, Qwen). Własny serwer do AI w domu i serwery w OVH wynajmowane na godziny: Linux (Debian, Ubuntu), Proxmox, Tailscale, SSH.</li></ul>
+    </details>
+    <details class="job">
+      <summary><h3>Angielski</h3></summary>
+      <ul><li>B2 w rozmowie, C1 w czytaniu i pracy z dokumentacją techniczną.</li></ul>
+    </details>
+    </section>
+    <div class="jobs-head"><h2 id="cv-title">Doświadczenie zawodowe</h2></div>
     <details class="job" data-org="micomp" open>
       <summary><h3>Micomp Systemy Komputerowe mgr inż. Nowak, Szymura</h3><span class="meta"><b>Analityk biznesowy / koordynator projektu</b> · 08.2025 – obecnie</span></summary>
       <ul>
@@ -241,36 +265,33 @@
       </ul>
     </details>
 
-    <section class="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Umiejętności</h2>
-      <dl>
-        <dt>Analiza biznesowa</dt>
-        <dd>Analiza wymagań, user stories, BPMN i UML, modelowanie AS-IS i TO-BE (Camunda, Eximee), backlog, UAT.</dd>
-        <dt>Zarządzanie projektami</dt>
-        <dd>Harmonogramy, koordynacja prac zespołu, zarządzanie ryzykiem i raportowanie do interesariuszy. Agile, Scrum i model hybrydowy (Agile + Waterfall).</dd>
-        <dt>Systemy i narzędzia</dt>
-        <dd>KSeF, EUROBUDŻET OnLine, KAN ERP, Keycloak, TMS, WMS. Excel (zaawansowany), Power BI, Jira, Confluence, Trello, Git, Obsidian, SQL (podstawy).</dd>
-        <dt>AI i IT</dt>
-        <dd>ChatGPT, Claude, Gemini, Grok w analizie, dokumentacji i szkoleniach; agenci AI (Hermes Agent); modele lokalne w Ollama (DeepSeek, Qwen). Własny serwer do AI w domu i serwery w OVH wynajmowane na godziny: Linux (Debian, Ubuntu), Proxmox, Tailscale, SSH.</dd>
-        <dt>Angielski</dt>
-        <dd>B2 w rozmowie, C1 w czytaniu i pracy z dokumentacją techniczną.</dd>
-      </dl>
-    </section>
     <section class="extra" aria-labelledby="edu-title">
-      <h2 id="edu-title">Wykształcenie i certyfikaty</h2>
+    <div class="jobs-head"><h2 id="edu-title">Wykształcenie i certyfikaty</h2></div>
+    <details class="job">
+      <summary><h3>Wykształcenie</h3><span class="meta">WSB Merito, MWSLiT Wrocław</span></summary>
       <ul>
         <li><b>WSB Merito · informatyka</b> <span class="when">· 2025 – 2027 (planowane ukończenie)</span></li>
         <li><b>MWSLiT Wrocław · logistyka</b> <span class="when">· 2006 – 2009</span></li>
+      </ul>
+    </details>
+    <details class="job">
+      <summary><h3>Certyfikaty</h3><span class="meta">Google / Coursera, GitHub · 2025</span></summary>
+      <ul>
         <li><b>Foundations of Project Management</b> (Google / Coursera) <span class="when">· 2025</span></li>
         <li><b>GitHub Foundations</b> <span class="when">· 2025</span></li>
       </ul>
+    </details>
     </section>
     <section class="extra" aria-labelledby="proj-title">
-      <h2 id="proj-title">Projekty prywatne</h2>
-      <ul>
-        <li><b>Ta strona</b> – własny serwer w OVHcloud: nginx, certyfikat Let's Encrypt, wdrażanie z repozytorium jednym poleceniem. Przygotowana z pomocą AI (Claude), wdrażam i utrzymuję ją sam. Kod: <a href="https://github.com/teli777/teliszewski.pl">github.com/teli777/teliszewski.pl</a></li>
-        <li><b>Domowe laboratorium</b> – Proxmox VE i Linux Debian (podstawy), zdalny dostęp przez Tailscale (VPN), SSH i RDP.</li>
-      </ul>
+    <div class="jobs-head"><h2 id="proj-title">Projekty prywatne</h2></div>
+    <details class="job">
+      <summary><h3>Ta strona</h3></summary>
+      <ul><li>własny serwer w OVHcloud: nginx, certyfikat Let's Encrypt, wdrażanie z repozytorium jednym poleceniem. Przygotowana z pomocą AI (Claude), wdrażam i utrzymuję ją sam. Kod: <a href="https://github.com/teli777/teliszewski.pl">github.com/teli777/teliszewski.pl</a></li></ul>
+    </details>
+    <details class="job">
+      <summary><h3>Domowe laboratorium</h3></summary>
+      <ul><li>Proxmox VE i Linux Debian (podstawy), zdalny dostęp przez Tailscale (VPN), SSH i RDP.</li></ul>
+    </details>
     </section>
     </aside>
     <div class="map-col">
@@ -481,10 +502,10 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function short(t) { const max = W < 500 ? 24 : 34; return t.length > max ? t.slice(0, max - 1) + "…" : t; }
 
   const ORGS = ["micomp", "polcab", "gamon", "raben"], jobs = [...document.querySelectorAll(".job[data-org]")];
-  const allBtn = document.getElementById("toggle-all");
-  const syncAll = () => { allBtn.textContent = jobs.every(j => j.open) ? "Zwiń wszystko" : "Rozwiń wszystko"; };
-  allBtn.addEventListener("click", () => { const open = !jobs.every(j => j.open); jobs.forEach(j => j.open = open); syncAll(); });
-  jobs.forEach(j => j.addEventListener("toggle", syncAll));
+  const allBtn = document.getElementById("toggle-all"), allDet = [...document.querySelectorAll("#jobs details.job")];
+  const syncAll = () => { allBtn.textContent = allDet.every(j => j.open) ? "Zwiń wszystko" : "Rozwiń wszystko"; };
+  allBtn.addEventListener("click", () => { const open = !allDet.every(j => j.open); allDet.forEach(j => j.open = open); syncAll(); });
+  allDet.forEach(j => j.addEventListener("toggle", syncAll));
   let lastFocus = null;
   function relatedOrgs(id) {
     if (!id || id === "me") return null;
