@@ -17,14 +17,27 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <title>Marek Teliszewski – analityk biznesowy i koordynator wdrożeń IT</title>
 <meta name="description" content="Marek Teliszewski – analityk biznesowy i koordynator wdrożeń IT. Wdrożenie KSeF w 22 jednostkach sektora publicznego, ~700 użytkowników. Gliwice, praca zdalna lub hybrydowa.">
+<script>
+  (function () { var t; try { t = localStorage.getItem("motyw"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t; })();
+</script>
 <style>
   :root {
-    --bg: #121212; --panel: #1a1a1a; --line: #333333; --text: #ececec; --body: #d0d0d0; --strong: #f5f5f5; --muted: #a3a3a3;
-    --glow: #202020; --on-accent: #121212; --card: rgba(20,20,20,.95);
-    --n-me: #ffffff; --n-org: #d0d0d0; --n-sk: #8a8a8a; --n-tool: #5c5c5c; --n-role: #b0b0b0;
-    --e-on: 255,255,255; --e-off: 160,160,160; --g-label: #ececec; --g-label-hi: #ffffff;
-    --l0: #ffffff; --l1: #bdbdbd; --l2: #ffffff; --accent: #5eead4;
+    --bg: #fafaf7; --panel: #f0efe9; --line: #dedcd3; --text: #1c1f24; --body: #3a3f47; --strong: #111111; --muted: #6b7280;
+    --glow: #ffffff; --accent: #0f766e; --on-accent: #ffffff; --card: rgba(255,255,255,.96);
+    --n-me: #111111; --n-talent: #0f766e; --n-org: #4b5563; --n-sk: #8b929c; --n-tool: #b5bac2; --n-role: #4b5563;
+    --e-on: 17,17,17; --e-off: 120,120,120; --g-label: #2b2f36; --g-label-hi: #000000;
+    color-scheme: light;
   }
+  :root[data-theme="dark"] {
+    --bg: #121212; --panel: #1a1a1a; --line: #333333; --text: #ececec; --body: #d0d0d0; --strong: #f5f5f5; --muted: #a3a3a3;
+    --glow: #202020; --accent: #5eead4; --on-accent: #121212; --card: rgba(20,20,20,.95);
+    --n-me: #ffffff; --n-talent: #5eead4; --n-org: #d0d0d0; --n-sk: #8a8a8a; --n-tool: #5c5c5c; --n-role: #b0b0b0;
+    --e-on: 255,255,255; --e-off: 160,160,160; --g-label: #ececec; --g-label-hi: #ffffff;
+    color-scheme: dark;
+  }
+  button.btn { font: inherit; font-weight: 600; cursor: pointer; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; }
@@ -154,6 +167,7 @@
       <a class="btn ghost" href="/Marek_Teliszewski_CV.pdf" download="Marek_Teliszewski_CV.pdf">Pobierz CV (PDF)</a>
       <a class="btn ghost" href="/Marek_Teliszewski_CV_EN.pdf" download="Marek_Teliszewski_CV_EN.pdf">CV in English (PDF)</a>
       <a class="btn ghost" id="tel" href="#" role="button">Pokaż telefon</a>
+      <button type="button" class="btn ghost" id="theme">Tryb ciemny</button>
     </div>
     <section class="about" aria-labelledby="about-title">
       <h2 id="about-title">O mnie</h2>
@@ -273,7 +287,7 @@
     <p class="hint"><span class="mouse">Przeciągnij, żeby obracać. Kliknij kropkę, żeby zobaczyć szczegóły i powiązane stanowiska. Ctrl + kółko przybliża.</span><span class="touch">Przesuń palcem w bok, żeby obracać. Dotknij kropki, żeby zobaczyć szczegóły.</span></p>
     <div class="graph-wrap">
       <canvas id="graph" aria-label="Graf łączący firmy, kompetencje i role" role="img"></canvas>
-      <div class="legend"><span><i style="background:var(--n-me)"></i>ja</span><span><i style="background:var(--accent)"></i>talenty</span><span><i style="background:var(--n-org)"></i>firmy, nauka, certyfikaty</span><span><i style="background:var(--n-sk)"></i>kompetencje</span><span><i style="background:var(--n-tool)"></i>narzędzia</span><span><i style="background:var(--bg);border:1.5px solid var(--n-role);box-sizing:border-box"></i>role</span></div>
+      <div class="legend"><span><i style="background:var(--n-me)"></i>ja</span><span><i style="background:var(--n-talent)"></i>talenty</span><span><i style="background:var(--n-org)"></i>firmy, nauka, certyfikaty</span><span><i style="background:var(--n-sk)"></i>kompetencje</span><span><i style="background:var(--n-tool)"></i>narzędzia</span><span><i style="background:var(--bg);border:1.5px solid var(--n-role);box-sizing:border-box"></i>role</span></div>
       <div class="gcard" id="card" aria-live="polite"></div>
     </div>
     </div>
@@ -301,9 +315,22 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // --- graf 3D w stylu Obsidiana (3D Graph): planety połączone siłami ---
 (function () {
   const cv = document.getElementById("graph"), ctx = cv.getContext("2d"), card = document.getElementById("card");
-  const css = getComputedStyle(document.documentElement), V = k => css.getPropertyValue(k).trim();
-  const C = {me: V("--n-me"), talent: V("--accent"), org: V("--n-org"), edu: V("--n-org"), sk: V("--n-sk"), tool: V("--n-tool"), role: V("--n-role")};
-  const G = {on: V("--e-on"), off: V("--e-off"), bg: V("--bg"), lab: V("--g-label"), hi: V("--g-label-hi")};
+  const C = {}, G = {};
+  function readColors() {
+    const css = getComputedStyle(document.documentElement), V = k => css.getPropertyValue(k).trim();
+    Object.assign(C, {me: V("--n-me"), talent: V("--n-talent"), org: V("--n-org"), edu: V("--n-org"), sk: V("--n-sk"), tool: V("--n-tool"), role: V("--n-role")});
+    Object.assign(G, {on: V("--e-on"), off: V("--e-off"), bg: V("--bg"), lab: V("--g-label"), hi: V("--g-label-hi")});
+  }
+  readColors();
+  const themeBtn = document.getElementById("theme");
+  const themeLabel = () => { const d = document.documentElement.dataset.theme === "dark"; themeBtn.textContent = d ? "Tryb jasny" : "Tryb ciemny"; themeBtn.setAttribute("aria-pressed", d); };
+  themeLabel();
+  themeBtn.addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("motyw", t); } catch (e) {}
+    readColors(); themeLabel();
+  });
   const N = [
     {id: "me", g: "me", t: "Marek Teliszewski", d: "Analityk biznesowy · koordynator wdrożeń IT", p: ["Gliwice · zdalnie lub hybrydowo na Śląsku", "Angielski B2 w rozmowie, C1 w dokumentacji"]},
     {id: "talents", g: "talent", t: "Talenty", d: "Sposób myślenia i działania", p: ["Łączenie wiedzy z wielu obszarów", "Porządkowanie złożonych procesów", "Przekładanie technologii na wynik biznesowy", "Dowożenie i przekazywanie wiedzy"]},
